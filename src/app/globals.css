@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@import "uploadthing/tw/v4";
+@source "../node_modules/@uploadthing/react/dist";
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-mont: var(--font-mont);
+  --font-funnel: var(--font-funnel);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-mont);
+}
+
+.upload input {
+  display: none;
+}
+
+.upload > *[data-ut-element="allowed-content"] {
+  display: none;
+}
+
+.upload {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(44, 127, 235);
+  padding-inline: 15px;
+  padding-block: 8px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #8068de, #4b99d9);
+  cursor: pointer;
+  color: white;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.upload > *[data-ut-element="button"][data-state="uploading"] {
+  cursor: not-allowed;
+}
